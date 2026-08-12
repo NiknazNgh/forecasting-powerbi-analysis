@@ -1,0 +1,54 @@
+-- Table: fact_demand_forecast
+
+Actual Demand MGD =
+SUM ( fact_demand_forecast[daily_demand_mgd] )
+
+Forecast Demand MGD =
+SUM ( fact_demand_forecast[model_forecast_mgd] )
+
+Forecast Variance MGD =
+[Actual Demand MGD] - [Forecast Demand MGD]
+
+Forecast Variance % =
+DIVIDE (
+    [Forecast Variance MGD],
+    [Actual Demand MGD]
+)
+
+MAPE % =
+AVERAGEX (
+    FILTER (
+        fact_demand_forecast,
+        NOT ISBLANK ( fact_demand_forecast[daily_demand_mgd] )
+            && NOT ISBLANK ( fact_demand_forecast[model_forecast_mgd] )
+            && fact_demand_forecast[daily_demand_mgd] <> 0
+    ),
+    ABS (
+        DIVIDE (
+            fact_demand_forecast[daily_demand_mgd]
+                - fact_demand_forecast[model_forecast_mgd],
+            fact_demand_forecast[daily_demand_mgd]
+        )
+    )
+)
+
+Forecast Accuracy % =
+1 - [MAPE %]
+
+Average Actual Demand MGD =
+AVERAGE ( fact_demand_forecast[daily_demand_mgd] )
+
+Average Forecast Demand MGD =
+AVERAGE ( fact_demand_forecast[model_forecast_mgd] )
+
+Peak Future Forecast MGD =
+CALCULATE (
+    MAX ( fact_demand_forecast[model_forecast_mgd] ),
+    fact_demand_forecast[record_type] = "Future"
+)
+
+Future Forecast Days =
+CALCULATE (
+    COUNTROWS ( fact_demand_forecast ),
+    fact_demand_forecast[record_type] = "Future"
+)

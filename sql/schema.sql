@@ -1,0 +1,11 @@
+-- Tables are generated automatically in:
+-- data/output/forecasting_analysis.db
+--
+-- Tables:
+--   daily_history
+--   test_predictions
+--   future_forecast
+--   model_metrics
+--   feature_importance
+--
+-- The Python pipeline uses pandas.to_sql() to build the SQLite database.

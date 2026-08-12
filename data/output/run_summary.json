@@ -1,0 +1,16 @@
+{
+  "historical_days": 912,
+  "training_rows": 794,
+  "test_days": 90,
+  "future_days": 30,
+  "model_mae_mgd": 1.2252795807546328,
+  "model_rmse_mgd": 1.5369902984375639,
+  "model_mape_pct": 2.8099266247419328,
+  "model_r2": 0.6596466975066444,
+  "baseline_mape_pct": 3.8881308269350314,
+  "mape_improvement_pct": 27.730656456409275,
+  "test_start": "2026-04-02",
+  "test_end": "2026-06-30",
+  "forecast_start": "2026-07-01",
+  "forecast_end": "2026-07-30"
+}

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Generated model/database artifacts
+data/output/*.joblib
+data/output/*.db
+
+# Keep output folder
+!data/output/.gitkeep
